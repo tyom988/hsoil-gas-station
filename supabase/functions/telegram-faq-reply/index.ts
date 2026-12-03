@@ -38,12 +38,26 @@ function answerFor(text: string): { answer: string; forwardToOwner?: boolean } {
     .replaceAll("գազալցակայան", "")
     .replaceAll("gas station", "");
 
+  if (hasAny(message, ["հասց", "address", "адрес", "փողոց"])) {
+    return { answer: "", forwardToOwner: true };
+  }
+  if (hasAny(message, ["որտեղ", "տեղակայ", "location", "where", "где", "եղեգնաձոր"])) {
+    return { answer: "Գտնվում ենք Վայոց ձորի մարզի Եղեգնաձոր քաղաքում։" };
+  }
+  if (hasAny(message, ["ժամ", "աշխատ", "շուրջօրյա", "24/7", "բաց եք", "opening", "hours", "open", "круглосуточно", "работаете"])) {
+    return { answer: "Աշխատում ենք շուրջօրյա՝ 24/7։" };
+  }
+  if (hasAny(message, ["սպասասրահ", "սպասելու", "սուրճ", "զուգարան", "toilet", "restroom", "coffee", "waiting room", "туалет", "кофе"])) {
+    return { answer: "Ունենք սպասասրահ, սուրճի սարք և անվճար զուգարան։" };
+  }
+  if (hasAny(message, ["կանխիկ", "անկանխիկ", "քարտ", "վճար", "cash", "card", "payment", "налич", "безнал", "оплат"])) {
+    return { answer: "Ընդունում ենք կանխիկ և անկանխիկ վճարումներ։" };
+  }
+
   const diesel = hasAny(searchText, ["դիզել", "դիզվառելիք", "սոլյար", "diesel", "дизель"]);
   const premium = hasAny(searchText, ["պրեմիում", "premium", "премиум"]);
   const regular = hasAny(searchText, ["բենզին", "բենզ", "petrol", "gasoline", "бензин"]);
   const lpg = hasAny(searchText, ["ավտոգազ", "lpg", "пропан", "գազ", "газ"]);
-  const asksPrice = hasAny(searchText, ["գին", "արժե", "արժեք", "որքան", "price", "cost", "цена", "сколько"]);
-
   if (diesel || premium || regular || lpg) {
     const selected = [
       diesel ? prices.diesel : "",
@@ -53,6 +67,8 @@ function answerFor(text: string): { answer: string; forwardToOwner?: boolean } {
     ].filter(Boolean);
     return { answer: selected.join("\n") };
   }
+
+  const asksPrice = hasAny(searchText, ["գին", "արժե", "արժեք", "որքան", "price", "cost", "цена", "сколько"]);
   if (asksPrice) {
     return {
       answer: [
@@ -63,25 +79,6 @@ function answerFor(text: string): { answer: string; forwardToOwner?: boolean } {
         prices.lpg,
       ].join("\n"),
     };
-  }
-
-  if (hasAny(message, ["հասց", "address", "адрес", "փողոց"])) {
-    return { answer: "", forwardToOwner: true };
-  }
-  if (hasAny(message, ["որտեղ", "տեղակայ", "location", "where", "где", "եղեգնաձոր"])) {
-    return { answer: "Գտնվում ենք Վայոց ձորի մարզի Եղեգնաձոր քաղաքում։" };
-  }
-
-  if (hasAny(message, ["ժամ", "աշխատ", "շուրջօրյա", "24/7", "բաց եք", "opening", "hours", "open", "круглосуточно", "работаете"])) {
-    return { answer: "Աշխատում ենք շուրջօրյա՝ 24/7։" };
-  }
-
-  if (hasAny(message, ["սպասասրահ", "սպասելու", "սուրճ", "զուգարան", "toilet", "restroom", "coffee", "waiting room", "туалет", "кофе"])) {
-    return { answer: "Ունենք սպասասրահ, սուրճի սարք և անվճար զուգարան։" };
-  }
-
-  if (hasAny(message, ["կանխիկ", "անկանխիկ", "քարտ", "վճար", "cash", "card", "payment", "налич", "безнал", "оплат"])) {
-    return { answer: "Ընդունում ենք կանխիկ և անկանխիկ վճարումներ։" };
   }
 
   return { answer: "", forwardToOwner: true };
