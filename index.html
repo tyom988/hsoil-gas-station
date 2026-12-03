@@ -87,6 +87,12 @@
   <footer><div class="wrap foot"><span data-t="copyright">© HS OIL · Եղեգնաձոր</span><span data-t="footerNote">Կայքի առաջին տարբերակ</span></div></footer>
   <script src="./supabase-config.js?v=ratings-20261203"></script>
   <script>
+    window.HSOIL_SUPABASE_CONFIG = window.HSOIL_SUPABASE_CONFIG || {
+      functionUrl: "https://jdvkelsovkmwmkztfshz.supabase.co/functions/v1/sumbit-rating",
+      publishableKey: "sb_publishable_ELUeqWHjo5jx6eOMKBLMow_shdzlZ2r"
+    };
+  </script>
+  <script>
     const menu=document.getElementById('menu'),links=document.getElementById('links');
     let activeLanguage='hy';
     const ratingMessages={hy:{sending:'Ուղարկվում է…',success:'Գնահատականն ուղարկվեց մեզ Telegram-ում։ Շնորհակալություն։',warning:'Գնահատականը պահպանվեց, բայց Telegram-ի ծանուցումը չուղարկվեց։',error:'Գնահատականը չուղարկվեց։ Փորձիր կրկին։'},en:{sending:'Sending…',success:'Rating sent to Telegram. Thank you!',warning:'Rating was saved, but the Telegram notification failed.',error:'Could not send the rating. Please try again.'},ru:{sending:'Отправка…',success:'Оценка отправлена в Telegram. Спасибо!',warning:'Оценка сохранена, но уведомление в Telegram не отправлено.',error:'Не удалось отправить оценку. Попробуйте ещё раз.'}};
