@@ -1,0 +1,4 @@
+project_id = "hsoil-gas-station"
+
+[functions.submit-rating]
+verify_jwt = false
