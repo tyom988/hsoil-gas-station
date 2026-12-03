@@ -43,8 +43,8 @@ Deno.serve(async (request: Request) => {
   }
   const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-  if (!supabaseUrl || !serviceKey || !botToken || !chatId) {
-    return Response.json({ error: "Server setup is incomplete" }, { status: 500, headers: corsHeaders });
+  if (!supabaseUrl || !serviceKey) {
+    return Response.json({ error: "Supabase setup is incomplete" }, { status: 500, headers: corsHeaders });
   }
 
   const saved = await fetch(`${supabaseUrl}/rest/v1/ratings`, {
@@ -63,6 +63,9 @@ Deno.serve(async (request: Request) => {
   }
 
   let telegramSent = false;
+  if (!botToken || !chatId) {
+    return Response.json({ ok: true, telegramSent: false }, { headers: corsHeaders });
+  }
   try {
     const sent = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: "POST",
