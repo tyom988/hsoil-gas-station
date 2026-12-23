@@ -64,7 +64,7 @@ create policy active_services_public_read
   using (is_active = true);
 
 -- The public may list active services, but all rating reads and writes go
--- through Edge Functions. Admin access is checked server-side by Auth email.
+-- through Edge Functions. Admin access is checked server-side by the configured Auth user UUID.
 revoke all on table public.ratings from anon, authenticated;
 revoke all on table public.services from anon, authenticated;
 grant select on table public.services to anon, authenticated;
