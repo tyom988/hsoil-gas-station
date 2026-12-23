@@ -25,7 +25,29 @@
         <div class="field"><label for="email">Էլ․ փոստ</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
         <div class="field"><label for="password">Գաղտնաբառ</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
         <div class="form-actions"><button class="button" id="loginButton" type="submit">Մուտք գործել</button></div>
+        <button class="button secondary small" id="forgotPassword" type="button" style="margin-top:14px">Մոռացե՞լ ես գաղտնաբառը</button>
         <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="login-wrap" id="recoveryView" hidden>
+      <form class="login-card" id="recoveryForm" autocomplete="on">
+        <h1>Վերականգնել գաղտնաբառը</h1>
+        <p>Մուտքագրիր Supabase Auth հաշվիդ էլ․ փոստը։ Կուղարկենք վերականգնման հղում։</p>
+        <div class="field"><label for="recoveryEmail">Էլ․ փոստ</label><input id="recoveryEmail" type="email" autocomplete="username" required maxlength="254"></div>
+        <div class="form-actions"><button class="button" id="recoveryButton" type="submit">Ուղարկել հղումը</button><button class="button secondary" id="backToLogin" type="button">Հետ</button></div>
+        <p class="status" id="recoveryStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="login-wrap" id="passwordResetView" hidden>
+      <form class="login-card" id="passwordResetForm" autocomplete="on">
+        <h1>Սահմանել նոր գաղտնաբառ</h1>
+        <p>Ընտրիր նոր գաղտնաբառ՝ առնվազն 8 նիշով։</p>
+        <div class="field"><label for="newPassword">Նոր գաղտնաբառ</label><input id="newPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="256"></div>
+        <div class="field"><label for="confirmPassword">Կրկնել գաղտնաբառը</label><input id="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="256"></div>
+        <div class="form-actions"><button class="button" id="passwordResetButton" type="submit">Պահպանել գաղտնաբառը</button></div>
+        <p class="status" id="passwordResetStatus" role="status" aria-live="polite"></p>
       </form>
     </section>
 

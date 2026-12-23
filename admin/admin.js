@@ -3,6 +3,8 @@
 
   const config = window.HSOIL_SUPABASE_CONFIG;
   const loginView = document.getElementById("loginView");
+  const recoveryView = document.getElementById("recoveryView");
+  const passwordResetView = document.getElementById("passwordResetView");
   const dashboardView = document.getElementById("dashboardView");
   const loginForm = document.getElementById("loginForm");
   const loginButton = document.getElementById("loginButton");
@@ -94,9 +96,29 @@
 
   function showLogin(message = "") {
     loginView.hidden = false;
+    recoveryView.hidden = true;
+    passwordResetView.hidden = true;
     dashboardView.hidden = true;
     signOutButton.hidden = true;
     if (message) setStatus(loginStatus, message, "error");
+  }
+
+  function showRecovery() {
+    loginView.hidden = true;
+    recoveryView.hidden = false;
+    passwordResetView.hidden = true;
+    dashboardView.hidden = true;
+    signOutButton.hidden = true;
+    setStatus(recoveryStatus, "");
+  }
+
+  function showPasswordReset(message = "") {
+    loginView.hidden = true;
+    recoveryView.hidden = true;
+    passwordResetView.hidden = false;
+    dashboardView.hidden = true;
+    signOutButton.hidden = true;
+    if (message) setStatus(passwordResetStatus, message, "error");
   }
 
   async function showDashboard() {
@@ -291,6 +313,84 @@
     finally { loginButton.disabled = false; }
   });
 
+  const recoveryForm = document.getElementById("recoveryForm");
+  const recoveryButton = document.getElementById("recoveryButton");
+  const recoveryStatus = document.getElementById("recoveryStatus");
+  const passwordResetForm = document.getElementById("passwordResetForm");
+  const passwordResetButton = document.getElementById("passwordResetButton");
+  const passwordResetStatus = document.getElementById("passwordResetStatus");
+
+  document.getElementById("forgotPassword").addEventListener("click", () => {
+    document.getElementById("recoveryEmail").value = document.getElementById("email").value.trim();
+    showRecovery();
+  });
+  document.getElementById("backToLogin").addEventListener("click", () => showLogin());
+
+  recoveryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    recoveryButton.disabled = true;
+    setStatus(recoveryStatus, "Ուղարկվում է…");
+    try {
+      const redirectTo = `${window.location.origin}/admin/`;
+      const response = await fetch(`${authUrl("recover")}?redirect_to=${encodeURIComponent(redirectTo)}`, {
+        method: "POST",
+        headers: { apikey: config.publishableKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: document.getElementById("recoveryEmail").value.trim() }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.msg || data.message || "Չհաջողվեց ուղարկել հղումը։ Փորձիր մի փոքր ուշ։");
+      setStatus(recoveryStatus, "Եթե այս հասցեն գրանցված է, վերականգնման հղումը կուղարկվի փոստին։ Ստուգիր նաև Spam թղթապանակը։", "success");
+    } catch (error) {
+      setStatus(recoveryStatus, error.message, "error");
+    } finally { recoveryButton.disabled = false; }
+  });
+
+  passwordResetForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = document.getElementById("newPassword").value;
+    if (password !== document.getElementById("confirmPassword").value) {
+      setStatus(passwordResetStatus, "Գաղտնաբառերը չեն համընկնում։", "error");
+      return;
+    }
+    if (!session?.access_token) {
+      showLogin("Վերականգնման հղումը բացակայում է կամ ժամկետանց է։ Նոր հղում խնդրիր։");
+      return;
+    }
+    passwordResetButton.disabled = true;
+    setStatus(passwordResetStatus, "Պահպանվում է…");
+    try {
+      const response = await fetch(authUrl("user"), {
+        method: "PUT",
+        headers: { apikey: config.publishableKey, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.msg || data.message || "Չհաջողվեց փոխել գաղտնաբառը։ Նոր վերականգնման հղում խնդրիր։");
+      saveSession(null);
+      passwordResetForm.reset();
+      showLogin("Գաղտնաբառը փոխվեց։ Այժմ կարող ես մուտք գործել նոր գաղտնաբառով։");
+      setStatus(loginStatus, "Գաղտնաբառը փոխվեց։ Այժմ կարող ես մուտք գործել նոր գաղտնաբառով։", "success");
+      history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    } catch (error) {
+      setStatus(passwordResetStatus, error.message, "error");
+    } finally { passwordResetButton.disabled = false; }
+  });
+
+  function acceptRecoveryLink() {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    if (params.get("type") !== "recovery") return false;
+    const accessToken = params.get("access_token");
+    const refreshToken = params.get("refresh_token");
+    if (!accessToken) {
+      showLogin("Վերականգնման հղումն անվավեր է կամ ժամկետանց։ Նոր հղում խնդրիր։");
+      return true;
+    }
+    saveSession({ access_token: accessToken, refresh_token: refreshToken || "", expires_at: Date.now() + Number(params.get("expires_in") || 3600) * 1000 });
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    showPasswordReset();
+    return true;
+  }
+
   signOutButton.addEventListener("click", async () => {
     if (session?.access_token && config?.url) {
       try {
@@ -329,6 +429,8 @@
   if (!config?.url || !config?.publishableKey || !config?.adminApiUrl) {
     showLogin("Supabase-ի հանրային կարգավորումը բացակայում է։");
     loginButton.disabled = true;
+  } else if (acceptRecoveryLink()) {
+    // Recovery links authenticate briefly so the user can set a new password.
   } else if (session?.access_token) {
     showDashboard();
   }
