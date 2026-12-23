@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111112">
+  <title>HS OIL — Ադմինիստրատոր</title>
+  <style>
+    :root{--ink:#111112;--panel:#1b1b1d;--line:rgba(255,255,255,.13);--muted:#aaa7a2;--red:#ef3038;--paper:#f5f3ef;--green:#b6e5c3;--amber:#f0c879}
+    *{box-sizing:border-box}body{margin:0;background:var(--ink);color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}[hidden]{display:none!important}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:24px;letter-spacing:-1.5px;color:#fff;text-decoration:none}.brand span{color:var(--red)}.subtitle{color:var(--muted);font-size:13px}.button{border:0;border-radius:5px;padding:11px 16px;background:var(--red);color:#fff;font-weight:750}.button:hover{background:#ff464e}.button.secondary{background:transparent;border:1px solid #575554}.button.secondary:hover{background:#242424}.button.small{padding:8px 11px;font-size:12px}.button.danger{background:#842a2f}.button.danger:hover{background:#a83238}
+    main{padding:36px 0 64px}.login-wrap{min-height:calc(100vh - 160px);display:grid;place-items:center}.login-card{width:min(100%,430px);padding:32px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.login-card h1{font-size:28px;margin:0 0 10px}.login-card p{color:var(--muted);line-height:1.6;margin:0 0 24px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:700;color:#ddd}.field input,.field textarea{width:100%;border:1px solid #494747;border-radius:5px;padding:11px 12px;color:#fff;background:#121213;outline:none}.field input:focus,.field textarea:focus{border-color:var(--red)}.field textarea{min-height:66px;resize:vertical}.form-actions{display:flex;gap:10px;align-items:center;margin-top:18px}.status{min-height:1.35em;margin:12px 0 0;color:var(--muted);font-size:13px}.status.error{color:#ff878b}.status.success{color:var(--green)}.status.warning{color:var(--amber)}
+    .dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.dashboard-head h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 28px}.stat{padding:20px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;margin-top:9px;font-size:30px}.panel{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h2{margin:0;font-size:21px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:#c7c3bd;font-size:12px;font-weight:700}td{font-size:14px}td.muted{color:var(--muted)}.stars{color:#f0b543;white-space:nowrap}.service-actions{display:flex;gap:7px;align-items:center}.badge{display:inline-block;padding:5px 8px;border-radius:99px;background:rgba(117,201,145,.12);color:var(--green);font-size:11px;font-weight:700}.badge.off{background:rgba(255,255,255,.08);color:var(--muted)}.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--muted);font-size:13px}.pagination-actions{display:flex;gap:8px}.editor{margin:18px 0;padding:18px;border:1px solid #494747;border-radius:7px;background:#121213}.editor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.editor h3{margin:0 0 12px}.check-field{display:flex;align-items:center;gap:8px;margin:12px 0;color:#ddd;font-size:13px}.empty{padding:18px;color:var(--muted);text-align:center}
+    @media(max-width:760px){.stats{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.panel{padding:16px}.login-card{padding:25px}.dashboard-head{align-items:flex-start}.subtitle{display:none}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="/" aria-label="HS OIL կայք">HS<span>/</span>OIL</a><span class="subtitle">Ադմինիստրատորի վահանակ</span><button class="button secondary small" id="signOut" type="button" hidden>Դուրս գալ</button></div></header>
+  <main class="wrap">
+    <section class="login-wrap" id="loginView">
+      <form class="login-card" id="loginForm" autocomplete="on">
+        <h1>Ադմինիստրատորի մուտք</h1>
+        <p>Մուտք գործիր քո լիազորված Supabase Auth հաշվով։ Այս էջում գրանցման հնարավորություն չկա։</p>
+        <div class="field"><label for="email">Էլ․ փոստ</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+        <div class="field"><label for="password">Գաղտնաբառ</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
+        <div class="form-actions"><button class="button" id="loginButton" type="submit">Մուտք գործել</button></div>
+        <p class="status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="dashboard-head"><div><p class="subtitle">HS OIL · ԱԴՄԻՆԻՍՏՐԱՏՈՐ</p><h1>Կառավարման վահանակ</h1></div></div>
+      <p class="status" id="dashboardStatus" role="status" aria-live="polite"></p>
+      <div class="stats" aria-label="Ընդհանուր վիճակագրություն">
+        <article class="stat"><span>Բոլոր գնահատականները</span><strong id="totalRatings">—</strong></article>
+        <article class="stat"><span>Ընդհանուր միջին գնահատական</span><strong id="overallAverage">—</strong></article>
+        <article class="stat"><span>Ակտիվ ծառայություններ</span><strong id="activeServices">—</strong></article>
+      </div>
+
+      <section class="panel" aria-labelledby="servicesHeading">
+        <div class="panel-head"><h2 id="servicesHeading">Ծառայություններ</h2><button class="button small" id="addService" type="button">+ Ավելացնել</button></div>
+        <form class="editor" id="serviceForm" hidden>
+          <h3 id="serviceFormHeading">Նոր ծառայություն</h3>
+          <input type="hidden" id="serviceId">
+          <div class="editor-grid">
+            <div class="field"><label for="nameHy">Անվանում՝ հայերեն</label><input id="nameHy" required maxlength="120"></div>
+            <div class="field"><label for="nameEn">Անվանում՝ անգլերեն</label><input id="nameEn" required maxlength="120"></div>
+            <div class="field"><label for="nameRu">Անվանում՝ ռուսերեն</label><input id="nameRu" required maxlength="120"></div>
+            <div class="field"><label for="descriptionHy">Նկարագրություն՝ հայերեն</label><textarea id="descriptionHy" maxlength="240"></textarea></div>
+            <div class="field"><label for="descriptionEn">Նկարագրություն՝ անգլերեն</label><textarea id="descriptionEn" maxlength="240"></textarea></div>
+            <div class="field"><label for="descriptionRu">Նկարագրություն՝ ռուսերեն</label><textarea id="descriptionRu" maxlength="240"></textarea></div>
+          </div>
+          <div class="editor-grid"><div class="field"><label for="sortOrder">Ցուցադրման հերթականություն</label><input id="sortOrder" type="number" min="-10000" max="10000" value="100" required></div></div>
+          <label class="check-field"><input id="serviceActive" type="checkbox" checked> Ակտիվ է և հասանելի է գնահատման համար</label>
+          <div class="form-actions"><button class="button small" type="submit">Պահպանել</button><button class="button secondary small" id="cancelService" type="button">Չեղարկել</button></div>
+          <p class="status" id="serviceStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Ծառայություն</th><th>Միջին</th><th>Գնահատականներ</th><th>Վիճակ</th><th>Կառավարում</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+        <p class="empty" id="serviceEmpty" hidden>Ծառայություններ չկան։</p>
+      </section>
+
+      <section class="panel" aria-labelledby="ratingsHeading">
+        <div class="panel-head"><h2 id="ratingsHeading">Գնահատականներ</h2></div>
+        <div class="table-scroll"><table><thead><tr><th>Ամսաթիվ</th><th>Ծառայություն</th><th>Գնահատական</th><th></th></tr></thead><tbody id="ratingRows"></tbody></table></div>
+        <p class="empty" id="ratingEmpty" hidden>Գնահատականներ դեռ չկան։</p>
+        <div class="pagination"><span id="pageSummary">—</span><div class="pagination-actions"><button class="button secondary small" id="previousPage" type="button">Նախորդ</button><button class="button secondary small" id="nextPage" type="button">Հաջորդ</button></div></div>
+      </section>
+    </section>
+  </main>
+  <script src="/supabase-config.js"></script>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>
+

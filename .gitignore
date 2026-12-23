@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+.netlify/
+.DS_Store
+
